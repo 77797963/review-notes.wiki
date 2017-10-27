@@ -26,3 +26,10 @@ foo() // 100
 
 x = 100;
 foo() // 101
+
+## rest参数 形式（...变量名），rest参数搭配的变量是一个组数，rest参数之后不能有其它参数，只能是最后一个参数，函数的length属性不包括rest参数
+(function(a) {}).length  // 1
+(function(...a) {}).length  // 0
+(function(a, ...b) {}).length  // 1
+
+
