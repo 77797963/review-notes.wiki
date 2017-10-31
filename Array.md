@@ -16,37 +16,42 @@ unshift()在数组前端添加任意个项并返回新数组的长度，结合po
 排序方法
 reverse()返转数组
 sort()默认情况下，按升序排序，选调用toString()然后比较得到的字符串。这种排序方法有的时候并不准确，因为sort()方法可以接收一个比较函数作为参数。比较函数接收两个参数，如果第一个参数应该位于第二个之前则返回一个负数，如果两个参数相等，则返回0，如果第一个参数应该位于第二个之后则返回一个正数。
- function compart(value1,value2){// 升序
-		if(value1<value2){
-            return -1;
-		}else if(value1>value2){
-            return 1;
-        }else{
-            return 0;
-        }
+```javascript
+function compart(value1,value2){// 升序
+	if(value1<value2){
+        return -1;
+	}else if(value1>value2){
+        return 1;
+    }else{
+        return 0;
     }
-    var values=[0,1,5,10,15,2];
-    values.sort(compart);
-    alert(values);//0,1,2,5,10,15
+}
+var values=[0,1,5,10,15,2];
+values.sort(compart);
+alert(values);//0,1,2,5,10,15
+```
 
-function compart(value1,value2){//降序
-		if(value1<value2){
-            return 1;
-		}else if(value1>value2){
-            return -1;
-        }else{
-            return 0;
-        }
+```javascript
+function compart(value1,value2){//降序	
+	if(value1<value2){
+        return 1;
+	}else if(value1>value2){
+        return -1;
+    }else{
+        return 0;
     }
-    var values=[0,1,5,10,15,2];
-    values.sort(compart);
-    alert(values);//15,10,5,2,1,0
+}
+var values=[0,1,5,10,15,2];
+values.sort(compart);
+alert(values);//15,10,5,2,1,0
+```
 
 对于数值类型或者valueOf()方法会返回数值类型的对象类型，可以便用更简单的比较函数
+```javascript
 function compare(value1,value2){
-    return value2-value1;
+  return value2-value1;
 }
-
+```
 操作方法
 concat()基于当前数组创建一个副本，然后把接收到的参数添加到这个副本的末尾，最后返回新构建的数组。
 var colors=['red,'green','blue'];
@@ -79,30 +84,32 @@ forEach():对数组中的每一项运行给定函数，这个方法没有返回�
 map():对数组中的每一项运行给定函数，返回每次函数调用的结果组成的数组。
 some():对数组中的每一项运行给定函数，如果该函数对任一项返回true，则返回true;
 以有方法都不会修改数组中的包含的值。
-    var numbers=[1,2,3,4,5,4,3,2,1];
-    var everyResult=numbers.every(function(item,index,array){
-        return (item > 2);
-    });
-    alert(everyResult);  //false
-    var someResult=numbers.some(function(item,index,array){
-        return (item > 2);
-    });
-    alert(someResult);  //true
-    var filterResult=numbers.filter(function(item,index,array){
-        return (item >2);
-    })
-    alert(filterResult);   //[3,4,5,4,3]
-    var mapResult=numbers.map(function(item,index,array){
-        return item*2;
-    })
-    alert(mapResult);   //[2,4,6,8,10,8,6,4,2]
-    numbers.forEach(function(index,index,array){
-        //执行某些操作  此方法没有返回值
-    })
+```javascript
+var numbers=[1,2,3,4,5,4,3,2,1];
+var everyResult=numbers.every(function(item,index,array){
+    return (item > 2);
+});
+alert(everyResult);  //false
+var someResult=numbers.some(function(item,index,array){
+    return (item > 2);
+});
+alert(someResult);  //true
+var filterResult=numbers.filter(function(item,index,array){
+    return (item >2);
+})
+alert(filterResult);   //[3,4,5,4,3]
+var mapResult=numbers.map(function(item,index,array){
+    return item*2;
+})
+alert(mapResult);   //[2,4,6,8,10,8,6,4,2]
+numbers.forEach(function(index,index,array){
+    //执行某些操作  此方法没有返回值
+})
+```
 
 归并方法
 `reduce()/n`
-`reduceRight()`
+reduceRight()`
 这两个方法都会迭代数组的所有项，然后构建一个最终返回值。reduce()方法从数组的第一项开始，逐个遍历到最后。而reduceRight()则从数组的最后一项开始，向前遍历到第一项。
 这两个方法都接收两个参数：一个在每一项上调用的函数和（可选的）作为归半基础的初始值。传给reduce()和reduceRight()的函数接收4个参数：前一个值，当前值，项的索引和数组对象。这个函数返回的任何值都会作为第一参数自动传给下一项。第一次迭代发生在数组的第二项上，因此第一个参数是数组的第一项，第二个参数就是数组的第二项。
 
