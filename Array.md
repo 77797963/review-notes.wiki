@@ -79,3 +79,29 @@ forEach():对数组中的每一项运行给定函数，这个方法没有返回�
 map():对数组中的每一项运行给定函数，返回每次函数调用的结果组成的数组。
 some():对数组中的每一项运行给定函数，如果该函数对任一项返回true，则返回true;
 以有方法都不会修改数组中的包含的值。
+    var numbers=[1,2,3,4,5,4,3,2,1];
+    var everyResult=numbers.every(function(item,index,array){
+        return (item > 2);
+    });
+    alert(everyResult);  //false
+    var someResult=numbers.some(function(item,index,array){
+        return (item > 2);
+    });
+    alert(someResult);  //true
+    var filterResult=numbers.filter(function(item,index,array){
+        return (item >2);
+    })
+    alert(filterResult);   //[3,4,5,4,3]
+    var mapResult=numbers.map(function(item,index,array){
+        return item*2;
+    })
+    alert(mapResult);   //[2,4,6,8,10,8,6,4,2]
+    numbers.forEach(function(index,index,array){
+        //执行某些操作  此方法没有返回值
+    })
+
+归并方法
+reduce()
+reduceRight()
+这两个方法都会迭代数组的所有项，然后构建一个最终返回值。reduce()方法从数组的第一项开始，逐个遍历到最后。而reduceRight()则从数组的最后一项开始，向前遍历到第一项。
+
